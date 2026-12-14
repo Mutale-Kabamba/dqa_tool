@@ -17,15 +17,7 @@ class DatabaseSeeder extends Seeder
 
         // 2. Seed default users with operational roles
         // MEAL Officer (Full system administration & governance)
-        $mealOfficer = User::updateOrCreate(
-            ['email' => 'admin@dqa.local'],
-            [
-                'name' => 'MEAL Administrator',
-                'password' => bcrypt('password'),
-                'roles' => [User::ROLE_MEAL_OFFICER],
-                'is_active' => true,
-            ]
-        );
+        $this->call(AdminUserSeeder::class);
 
         // Project Officer 1 (Samalani Ana Project Officer)
         $projectOfficer1 = User::updateOrCreate(
